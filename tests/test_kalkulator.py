@@ -9,7 +9,7 @@ from src.kalkulator import (
 
 
 def test_penjumlahan():
-    assert penjumlahan(10, 5) == 16
+    assert penjumlahan(10, 5) == 15
 
 
 def test_pengurangan():
