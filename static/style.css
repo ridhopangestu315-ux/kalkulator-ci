@@ -1,0 +1,184 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+    padding: 20px;
+}
+
+.calculator {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #294a78;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group > label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #334155;
+}
+
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: #294a78;
+}
+
+/* Pilihan operasi */
+.operation-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+}
+
+.operation-option {
+    cursor: pointer;
+    margin: 0;
+}
+
+.operation-option input {
+    display: none;
+}
+
+.operation-option span {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    transition: 0.2s;
+}
+
+.operation-option strong {
+    font-size: 25px;
+    color: #294a78;
+}
+
+.operation-option small {
+    font-size: 14px;
+    color: #334155;
+}
+
+.operation-option input:checked + span {
+    background: #294a78;
+    border-color: #294a78;
+}
+
+.operation-option input:checked + span strong,
+.operation-option input:checked + span small {
+    color: white;
+}
+
+.operation-option span:hover {
+    border-color: #294a78;
+}
+
+/* Tombol hitung */
+button {
+    width: 100%;
+    padding: 13px;
+    background: #294a78;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+button:hover {
+    background: #1e3659;
+}
+
+/* Hasil perhitungan */
+.result {
+    margin-top: 25px;
+    padding: 18px;
+    background: #eff6ff;
+    border-left: 4px solid #294a78;
+    border-radius: 8px;
+}
+
+.result h3 {
+    color: #294a78;
+    margin-bottom: 8px;
+}
+
+.result p {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1e293b;
+}
+
+/* Pesan kesalahan */
+.error {
+    margin-top: 25px;
+    padding: 18px;
+    background: #fef2f2;
+    border-left: 4px solid #dc2626;
+    border-radius: 8px;
+}
+
+.error h3 {
+    color: #b91c1c;
+    margin-bottom: 8px;
+}
+
+.error p {
+    font-size: 15px;
+    color: #991b1b;
+}
+
+/* Tampilan mobile */
+@media (max-width: 480px) {
+    .calculator {
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}

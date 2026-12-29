@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Python</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <div class="calculator">
+
+            <h1>Kalkulator Python</h1>
+            <p class="subtitle">Aplikasi kalkulator berbasis Flask</p>
+
+            <form action="/hitung" method="POST">
+
+                <div class="form-group">
+                    <label for="angka1">Angka Pertama</label>
+                    <input
+                        type="number"
+                        step="any"
+                        id="angka1"
+                        name="angka1"
+                        placeholder="Masukkan angka pertama"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label>Pilih Operasi</label>
+
+                    <div class="operation-grid">
+
+                        <label class="operation-option">
+                            <input type="radio" name="operasi" value="tambah" checked>
+                            <span>
+                                <strong>+</strong>
+                                <small>Tambah</small>
+                            </span>
+                        </label>
+
+                        <label class="operation-option">
+                            <input type="radio" name="operasi" value="kurang">
+                            <span>
+                                <strong>−</strong>
+                                <small>Kurang</small>
+                            </span>
+                        </label>
+
+                        <label class="operation-option">
+                            <input type="radio" name="operasi" value="kali">
+                            <span>
+                                <strong>×</strong>
+                                <small>Kali</small>
+                            </span>
+                        </label>
+
+                        <label class="operation-option">
+                            <input type="radio" name="operasi" value="bagi">
+                            <span>
+                                <strong>÷</strong>
+                                <small>Bagi</small>
+                            </span>
+                        </label>
+
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="angka2">Angka Kedua</label>
+                    <input
+                        type="number"
+                        step="any"
+                        id="angka2"
+                        name="angka2"
+                        placeholder="Masukkan angka kedua"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Hitung Sekarang</button>
+
+            </form>
+
+            {% if hasil is defined %}
+            <div class="result">
+                <h3>Hasil Perhitungan</h3>
+                <p>{{ hasil }}</p>
+            </div>
+            {% endif %}
+
+            {% if error %}
+            <div class="error">
+                <h3>Terjadi Kesalahan</h3>
+                <p>{{ error }}</p>
+            </div>
+            {% endif %}
+
+        </div>
+    </div>
+
+</body>
+</html>

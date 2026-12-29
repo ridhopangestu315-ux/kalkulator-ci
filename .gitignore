@@ -1,5 +1,25 @@
+
+# Python cache
 __pycache__/
 *.py[cod]
+
+# Pytest
 .pytest_cache/
+
+# Virtual environment
 .venv/
+.venv*/
 venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python distribution
+build/
+dist/
+*.egg-info/
+
+# IDE
+.vscode/
