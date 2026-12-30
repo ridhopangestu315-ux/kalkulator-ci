@@ -25,7 +25,7 @@ def test_penjumlahan_web(client):
     })
 
     assert response.status_code == 200
-    assert b"999.0" in response.data
+    assert b"15.0" in response.data
 
 
 def test_pengurangan_web(client):
